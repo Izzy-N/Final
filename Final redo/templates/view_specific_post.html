@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %} {{super()}} - {{post.postname}} {% endblock %}
+{% block content %}
+<section>
+    <div class="container my-5">
+        <div class="user-focus p-5 text-center bg-body-secondary rounded-3">
+            <h1 class="text-body-emphasis">{{ post.postname }}</h1>
+            <p class="col-lg-8 mx-auto fs-5 text-muted">
+                
+                <h3>{{ post.content }}</h3>
+            </p>
+            <a href="{{url_for('edit_post', id=post.PostID)}}"><button type="none">Edit Post</button></a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %} {{super()}} - Users {% endblock %}
+{% block content %}
+<h2>Users</h2>
+{% if users|length < 1 %}
+<p>No users in database!</p>
+{% else %}
+{% for user in users %}
+<section>
+    <h3><a href="{{url_for('view_user', id=user.UserID)}}">{{ user.username }}</a></h3>
+
+    <h4>Posts</h4>
+    <ul>
+        {% for post in user.posts %}
+        <li>{{ post.postname }} – {{ post.content }}</li>
+        {% endfor %}
+    </ul>
+
+    <h4>Comments</h4>
+    <ul>
+        {% for comment in user.comments %}
+        <li>{{ comment.comment }}</li>
+        {% endfor %}
+    </ul>
+</section>
+<hr>
+{% endfor %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %} {{super()}} - {{user.username}} {% endblock %}
+{% block content %}
+<section>
+    <div class="container my-5">
+        <div class="user-focus p-5 text-center bg-body-secondary rounded-3">
+            <h1 class="text-body-emphasis">{{ user.username }}</h1>
+            <p class="col-lg-8 mx-auto fs-5 text-muted">
+
+            <h4>Posts</h4>
+            <ul>
+                {% for post in user.posts %}
+                <li>{{ post.postname }} – {{ post.content }}</li>
+                {% endfor %}
+            </ul>
+
+            <h4>Comments</h4>
+            <ul>
+                {% for comment in user.comments %}
+                <li>{{ comment.comment }} {{ comment.user }}</li>
+                {% endfor %}
+            </ul>
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

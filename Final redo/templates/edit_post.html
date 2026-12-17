@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %} {{super()}} - Edit Post! {% endblock %}
+{% block content %}
+<h2>Change your post!</h2>
+<form method="post" id="postForm">
+    <label>Title:</label><input type="text" value="{{post.postname}}" name="postname"><br>
+    <label>Post:</label><input type="text" value="{{post.content}}" name="content"><br>
+
+    <label>User:</label>
+    <select name="userid">
+        {% for user in users %}
+        <option value="{{ user.UserID }}">{{ user.username }}</option>
+        {% endfor %}
+    </select><br>
+    <input type="hidden" value="{{post.PostID}}" name="postid">
+
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
